@@ -43,7 +43,8 @@ export function Header({
   cartCount = 0,
   onOpenCart,
   onQuickBuy,
-}: HeaderProps) {
+}: HeaderProps) 
+{
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [hoveredMenu, setHoveredMenu] = useState<string | null>(null);
   const [expandedMobileItem, setExpandedMobileItem] = useState<string | null>("Sản phẩm");
