@@ -1,6 +1,7 @@
 import { link } from "fs";
 import Image from "next/image";
 import Link from "next/link";
+import "@/app/globals.css"
 
 export default function Home() {
   return (
@@ -19,7 +20,7 @@ export default function Home() {
         <Link href="/gioi-thieu" target="_blank">
 <a>giới thiệu menu</a>
 </Link>
-<Link href="/san-pham/mat-ong-rung">
+<Link href="/san-pham/mat-ong-rung" target="_blank">
 <a>Mật ong rừng</a>
 </Link>
         <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
