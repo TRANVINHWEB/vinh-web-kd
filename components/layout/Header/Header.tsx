@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import type { HeaderProps, NavItem } from "@/types/navigation";
 import { sanitizeHref } from "@/lib/security";
+import "@/components/layout/Header/Header.module.css";
 
 const DEFAULT_NAV_ITEMS: NavItem[] = [
   { label: "Trang chủ", href: "/" },
@@ -38,7 +39,7 @@ const DEFAULT_NAV_ITEMS: NavItem[] = [
 ];
 
 export function Header({
-  brandName = "MẬT RỪNG NGUYÊN CHẤT",
+  brandName = "MẬT RỪNG",
   navItems = DEFAULT_NAV_ITEMS,
   cartCount = 0,
   onOpenCart,
@@ -54,14 +55,14 @@ export function Header({
 
   return (
     <header
-      className="sticky top-0 z-40 w-full border-b border-amber-900/15 bg-white/95 backdrop-blur"
+      className="site-header"
       onMouseLeave={() => setHoveredMenu(null)}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+      <div className="header-logo">
         {/* Logo */}
         <Link
           href="/"
-          className="text-base font-bold tracking-tight text-amber-950 sm:text-lg"
+          className="brand-title"
           onClick={() => {
             setMobileMenuOpen(false);
             setHoveredMenu(null);
@@ -152,7 +153,7 @@ export function Header({
               aria-label="Mở giỏ hàng"
               className="relative inline-flex items-center gap-1.5 rounded-lg border border-stone-300 px-3 py-2 text-sm font-medium text-stone-800 transition hover:border-amber-700 hover:text-amber-900"
             >
-              <span>Giỏ hàng</span>
+              <span>{"Giỏ hàng"}</span>
               <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-amber-800 px-1.5 py-0.5 text-xs font-semibold text-white">
                 {safeCartCount}
               </span>
